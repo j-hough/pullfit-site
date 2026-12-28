@@ -13,7 +13,7 @@
 
   <meta
     name="description"
-    content="Which resistance bands to use with PullFit on Meta Quest: long loop bands, from about £10. The bands the developer uses, budget options and how to pick a resistance."
+    content="Which resistance bands to use with PullFit on Meta Quest: long loop bands. The bands the developer uses, budget options and how to pick a resistance."
   />
 
   <style>
@@ -232,7 +232,7 @@
       font-size: 1.2rem;
     }
 
-    .price {
+    .best {
       margin: 0 0 12px;
       color: var(--text);
       font-weight: 700;
@@ -243,8 +243,20 @@
     }
 
     .details { font-size: .95rem; }
-    .details strong { display: block; margin-bottom: 4px; }
-    .product .note { margin: 12px 0 0; }
+    .specs {
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+      font-size: .95rem;
+    }
+    .specs li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      margin-bottom: 4px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .specs strong { color: var(--cyan); }
     .buttons {
       display: grid;
       gap: 6px;
@@ -328,8 +340,7 @@
       <h1>Recommended Bands</h1>
 
       <p class="subtitle">
-        PullFit is made for long loop resistance bands. Here's what to get,
-        from about £10.
+        PullFit is made for long loop resistance bands. Here's what to get.
       </p>
 
     </div>
@@ -390,7 +401,7 @@
 
     <h2>Recommended bands</h2>
     <p class="note">As an Amazon Associate we earn from qualifying purchases, at no extra cost to you.
-      Prices are approximate (October 2026). Check Amazon for current prices and contents.
+      Check Amazon for current prices and contents.
       The budget and single-band images are illustrations. PullFit is independent of these brands.</p>
 
     <div class="products">
@@ -405,16 +416,19 @@
 
         <h3>FitBeast set</h3>
 
-        <p class="price">About £20 / $20</p>
+        <p class="best">Best for a full range</p>
 
-        <p class="details"><strong>UK set · Five bands, 5–125 lb</strong>We used this set for every exercise demo in PullFit. It includes grip pads, a storage bag and a door anchor.</p>
+        <ul class="specs">
+          <li data-region="US"><strong>US</strong> Four bands, 5–80 lb</li>
+          <li data-region="UK"><strong>UK</strong> Five bands, 5–125 lb</li>
+        </ul>
+
+        <p class="details">We used the UK set for every exercise demo in PullFit. It includes grip pads, a storage bag and a door anchor.</p>
 
         <div class="buttons">
-          <a class="button" href="https://www.amazon.co.uk/dp/B087CSNDRT?tag=pullfit-21" data-umami-event="amazon_click" data-umami-event-market="UK" data-umami-event-band="FitBeast set" target="_blank" rel="noopener sponsored">Amazon UK</a>
-          <a class="button" href="https://www.amazon.com/dp/B0D8FGQ1H7?tag=pullfit09-20" data-umami-event="amazon_click" data-umami-event-market="US" data-umami-event-band="FitBeast set" target="_blank" rel="noopener sponsored">Amazon US</a>
+          <a class="button" href="https://www.amazon.com/dp/B0D8FGQ1H7?tag=pullfit09-20" data-umami-event="amazon_click" data-region="US" data-umami-event-market="US" data-umami-event-band="FitBeast set" target="_blank" rel="noopener sponsored">US: FitBeast 4-band</a>
+          <a class="button" href="https://www.amazon.co.uk/dp/B087CSNDRT?tag=pullfit-21" data-umami-event="amazon_click" data-region="UK" data-umami-event-market="UK" data-umami-event-band="FitBeast set" target="_blank" rel="noopener sponsored">UK: FitBeast 5-band</a>
         </div>
-
-        <p class="note">The US set includes four bands.</p>
 
       </article>
 
@@ -428,16 +442,19 @@
 
         <h3>Starter set</h3>
 
-        <p class="price">About £12 / $12</p>
+        <p class="best">Good value to start</p>
 
-        <p class="details"><strong>Three or four bands</strong>Try a range of resistance levels without spending much. The four-band UK set is made from latex-free TPE.</p>
+        <ul class="specs">
+          <li data-region="US"><strong>US</strong> Three bands, 15–80 lb</li>
+          <li data-region="UK"><strong>UK</strong> Four bands, latex-free TPE</li>
+        </ul>
+
+        <p class="details">Try a range of resistance levels without spending much.</p>
 
         <div class="buttons">
-          <a class="button" href="https://www.amazon.co.uk/dp/B0D87HK2M6?tag=pullfit-21" data-umami-event="amazon_click" data-umami-event-market="UK" data-umami-event-band="Flintronic starter" target="_blank" rel="noopener sponsored">UK: Flintronic</a>
-          <a class="button" href="https://www.amazon.com/dp/B0D8F7LWFS?tag=pullfit09-20" data-umami-event="amazon_click" data-umami-event-market="US" data-umami-event-band="FitBeast starter" target="_blank" rel="noopener sponsored">US: FitBeast 3-band</a>
+          <a class="button" href="https://www.amazon.com/dp/B0D8F7LWFS?tag=pullfit09-20" data-umami-event="amazon_click" data-region="US" data-umami-event-market="US" data-umami-event-band="FitBeast starter" target="_blank" rel="noopener sponsored">US: FitBeast 3-band</a>
+          <a class="button" href="https://www.amazon.co.uk/dp/B0D87HK2M6?tag=pullfit-21" data-umami-event="amazon_click" data-region="UK" data-umami-event-market="UK" data-umami-event-band="Flintronic starter" target="_blank" rel="noopener sponsored">UK: Flintronic</a>
         </div>
-
-        <p class="note">The US set has three bands, 15–80 lb.</p>
 
       </article>
 
@@ -451,17 +468,20 @@
 
         <h3>Single long loop</h3>
 
-        <p class="price">About £8 / $10</p>
+        <p class="best">Simplest way to start</p>
 
-        <p class="details"><strong>Black or red</strong>Black (30–60 lb) is a good all-rounder. Prefer a lighter start? Choose red (15–35 lb).</p>
+        <ul class="specs">
+          <li data-region="US"><strong>US</strong> Amazon Basics, choose your resistance</li>
+          <li data-region="UK"><strong>UK</strong> FitBeast black (30–60 lb) or red (15–35 lb)</li>
+        </ul>
+
+        <p class="details">About 30–60 lb is a good all-rounder. Prefer a lighter start? Go for about 15–35 lb.</p>
 
         <div class="buttons">
-          <a class="button" href="https://www.amazon.co.uk/dp/B09WYC2YW2?tag=pullfit-21" data-umami-event="amazon_click" data-umami-event-market="UK" data-umami-event-band="FitBeast black" target="_blank" rel="noopener sponsored">UK: FitBeast black</a>
-          <a class="button" href="https://www.amazon.co.uk/dp/B09WY33BHT?tag=pullfit-21" data-umami-event="amazon_click" data-umami-event-market="UK" data-umami-event-band="FitBeast red" target="_blank" rel="noopener sponsored">UK: FitBeast red</a>
-          <a class="button" href="https://www.amazon.com/dp/B01FN7XBVO?tag=pullfit09-20" data-umami-event="amazon_click" data-umami-event-market="US" data-umami-event-band="Amazon Basics" target="_blank" rel="noopener sponsored">US: Amazon Basics</a>
+          <a class="button" href="https://www.amazon.com/dp/B01FN7XBVO?tag=pullfit09-20" data-umami-event="amazon_click" data-region="US" data-umami-event-market="US" data-umami-event-band="Amazon Basics" target="_blank" rel="noopener sponsored">US: Amazon Basics</a>
+          <a class="button" href="https://www.amazon.co.uk/dp/B09WYC2YW2?tag=pullfit-21" data-umami-event="amazon_click" data-region="UK" data-umami-event-market="UK" data-umami-event-band="FitBeast black" target="_blank" rel="noopener sponsored">UK: FitBeast black</a>
+          <a class="button" href="https://www.amazon.co.uk/dp/B09WY33BHT?tag=pullfit-21" data-umami-event="amazon_click" data-region="UK" data-umami-event-market="UK" data-umami-event-band="FitBeast red" target="_blank" rel="noopener sponsored">UK: FitBeast red</a>
         </div>
-
-        <p class="note">For Amazon US, choose a similar resistance.</p>
 
       </article>
 
@@ -541,6 +561,21 @@
     </div>
 
   </footer>
+
+  <script>
+    // US links come first. Visitors on UK or Irish time get the UK ones first.
+    // This uses the browser's own time zone, so nothing is looked up or stored.
+    (function () {
+      var zone = "";
+      try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+      if (!/^(Europe\/(London|Belfast|Dublin|Jersey|Guernsey|Isle_of_Man)|GB|Eire)$/.test(zone)) return;
+      document.querySelectorAll(".specs, .buttons").forEach(function (list) {
+        Array.from(list.querySelectorAll('[data-region="UK"]')).reverse().forEach(function (item) {
+          list.prepend(item);
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
