@@ -187,9 +187,91 @@
     }
 
     .intro {
-      max-width: 780px;
-      margin: 0 auto;
-      text-align: center;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: clamp(20px, 4vw, 52px);
+      align-items: center;
+    }
+
+    .intro h2, .coverage h2 {
+      margin: 0;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+
+    .intro .accent { display: block; }
+    .intro p { margin: 18px 0; }
+    .preview { position: relative; }
+    .preview video, .review img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      border-radius: 14px;
+    }
+
+    .preview button {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: 24px;
+      border: 1px solid #ffffff80;
+      background: #080b14e6;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview button:hover, .preview button:focus-visible { border-color: var(--cyan); }
+    .coverage {
+      padding: clamp(16px, 2.4vw, 28px);
+      border-radius: 20px;
+      border: 1px solid #224256;
+      background: linear-gradient(130deg, #101b2d, #0e1121);
+    }
+
+    .coverage a {
+      display: grid;
+      gap: clamp(18px, 3vw, 38px);
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .review { grid-template-columns: 1.15fr 1fr; }
+    .coverage h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .coverage p { color: var(--muted); margin: 14px 0; }
+    .source {
+      display: block;
+      font-size: .8rem;
+      color: var(--cyan);
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .read {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .coverage a:hover .read, .coverage a:focus-visible .read { text-decoration: underline; }
+    .press {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid #ffffff26;
+      grid-template-columns: 1fr auto;
+    }
+
+    .press .source { color: #ff80e7; margin-bottom: 6px; }
+    .press h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+    .press p { margin: 8px 0 0; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
 
     .intro h2,
@@ -333,7 +415,7 @@
         padding: 300px 0 90px;
       }
 
-      .feature-grid {
+      .intro, .review, .press, .feature-grid {
         grid-template-columns: 1fr;
       }
 
@@ -375,7 +457,7 @@
         <a href="https://discord.gg/BAdGSSJ2ab" class="button" target="_blank" rel="noopener">Join the Discord</a>
       </div>
 
-      <a href="#about" class="discover">Discover PullFit &darr;</a>
+      <a href="#about" class="discover">See PullFit in action &darr;</a>
 
     </div>
   </header>
@@ -384,16 +466,41 @@
   <main>
 
     <section id="about" class="intro">
-      <h2>Real resistance. <span class="accent">Virtual guidance.</span></h2>
-
-      <p>
-        Put on your Meta Quest, pick up your resistance band and start
-        training. PullFit tracks your hands while glowing targets guide
-        each movement, helping you follow exercises without holding
-        controllers.
-      </p>
+      <div>
+        <h2>Real resistance. <span class="accent">Virtual guidance.</span></h2>
+        <p>Hold your resistance band with both hands and follow the orbs.
+          PullFit counts your reps and gives you feedback on your form.
+          No controllers needed.</p>
+        <a class="read" href="bands.html">Find the right band &rarr;</a>
+      </div>
+      <div class="preview">
+        <video id="workout" width="864" height="486" muted loop playsinline preload="none"
+          poster="workout-poster.webp" src="workout-preview.mp4"
+          aria-label="Silent preview of a band front raise, the headset view and the virtual training partner" controls></video>
+        <button type="button" hidden aria-controls="workout">Play preview</button>
+      </div>
     </section>
 
+    <section class="coverage" aria-label="PullFit reviews">
+      <a class="review" href="https://www.youtube.com/watch?v=M8Yopthxxl8">
+        <img src="home-daddy-vr.webp" alt="" width="864" height="486" loading="lazy" />
+        <div>
+          <span class="source">Home Daddy VR &nbsp; / &nbsp; 19 min</span>
+          <h2>See a PullFit workout from start to finish</h2>
+          <p>Matt bought a set of resistance bands and put PullFit through its paces.
+            Watch him set up his bands and work through a session on Quest.</p>
+          <span class="read">Watch Matt’s review on YouTube ↗</span>
+        </div>
+      </a>
+      <a class="press" href="https://www.uploadvr.com/pullfit-brings-resistance-training-to-quest-in-early-access/">
+        <div>
+          <span class="source">UploadVR &nbsp; / &nbsp; Craig Storm</span>
+          <h2>Six weeks of strength training with PullFit</h2>
+          <p>Craig shares how he fitted resistance training into his VR routine, even while travelling.</p>
+        </div>
+        <span class="read">Read the article ↗</span>
+      </a>
+    </section>
 
     <section class="features">
 
@@ -510,5 +617,48 @@
 
   </footer>
 
+  <script>
+    (() => {
+      const video = document.querySelector('#workout');
+      const toggle = video.nextElementSibling;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let enabled = !motion.matches && !navigator.connection?.saveData;
+      let visible = false;
+      video.controls = false;
+      video.muted = true;
+      toggle.hidden = false;
+
+      function update() {
+        if (!enabled || !visible || document.hidden) {
+          video.pause();
+          return;
+        }
+        video.play().catch(() => {
+          if (video.paused) toggle.textContent = 'Play preview';
+        });
+      }
+
+      video.addEventListener('play', () => { toggle.textContent = 'Pause'; });
+      video.addEventListener('pause', () => { toggle.textContent = 'Play preview'; });
+      toggle.addEventListener('click', () => {
+        enabled = video.paused;
+        if (enabled) visible = true;
+        update();
+      });
+      motion.addEventListener('change', () => {
+        if (motion.matches) {
+          enabled = false;
+          update();
+        }
+      });
+      document.addEventListener('visibilitychange', update);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.intersectionRatio >= .25;
+          update();
+        }, { threshold: .25 }).observe(video);
+      }
+    })();
+  </script>
 </body>
 </html>
