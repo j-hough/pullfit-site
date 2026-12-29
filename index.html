@@ -188,7 +188,8 @@
 
     .intro {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: minmax(0, 500px) minmax(0, 360px);
+      justify-content: center;
       gap: clamp(20px, 4vw, 52px);
       align-items: center;
     }
@@ -201,13 +202,20 @@
 
     .intro .accent { display: block; }
     .intro p { margin: 18px 0; }
-    .preview { position: relative; }
+    .preview {
+      position: relative;
+      width: min(100%, 360px, 44vh);
+      justify-self: center;
+      border-radius: 18px;
+      box-shadow: 0 0 0 1px #00eaff55, -12px 0 42px #00eaff10, 12px 12px 44px #ff00991a;
+    }
+    .preview video { aspect-ratio: 9/16; border-radius: inherit; }
+    .review img { aspect-ratio: 16/9; border-radius: 14px; }
     .preview video, .review img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 16/9;
-      border-radius: 14px;
+
     }
 
     .preview button {
@@ -476,16 +484,16 @@
         <a class="read" href="bands.html">Find the right band &rarr;</a>
       </div>
       <div class="preview">
-        <video id="workout" width="864" height="486" muted loop playsinline preload="none"
-          poster="workout-poster.webp?v=2" src="workout-preview.mp4?v=2"
-          aria-label="Silent preview of a band front raise, chest press targets and rep counter in the headset, and the virtual training partner" controls></video>
+        <video id="workout" width="576" height="1024" muted loop playsinline preload="none"
+          poster="workout-poster.webp?v=3" src="workout-preview.mp4?v=3"
+          aria-label="PullFit workout preview showing resistance band exercises outdoors and the targets and rep counter inside Quest" controls></video>
         <button type="button" hidden aria-controls="workout">Play preview</button>
       </div>
     </section>
 
     <section class="coverage" aria-label="PullFit reviews">
       <a class="review" href="https://www.youtube.com/watch?v=M8Yopthxxl8">
-        <img src="home-daddy-vr.webp" alt="" width="864" height="486" loading="lazy" />
+        <img src="home-daddy-vr.webp" alt="" width="576" height="1024" loading="lazy" />
         <div>
           <span class="source">Home Daddy VR &nbsp; / &nbsp; 19 min</span>
           <h2>See a PullFit workout from start to finish</h2>
